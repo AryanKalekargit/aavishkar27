@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+  <title>TECHNOVA — IT Department | Aakriti | Aavishkar'27</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dark-base": "#08090C",
+            "surface-dark-alt": "#171D29",
+            "surface-card": "#171A23",
+            "surface-light": "#F5F4F0",
+            "accent-gold": "#C6A45B",
+            "accent-gold-light": "#E5C884",
+            "accent-silver": "#B7BEC8",
+            "accent-bronze": "#9B6947",
+            "text-on-dark-heading": "#FFFFFF",
+            "text-on-dark-body": "#B9BEC9",
+            "text-muted": "#7E8594",
+            "border-dark": "#343943"
+          },
+          fontFamily: {
+            headline: ["Poppins", "sans-serif"],
+            body: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: #08090C;
+        font-family: 'Inter', sans-serif;
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    }
+    .tech-grid-bg {
+      background-image: 
+        radial-gradient(rgba(198, 164, 91, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(8, 9, 12, 0.4), rgba(8, 9, 12, 0.95));
+      background-size: 24px 24px, 100% 100%;
+    }
+  </style>
+</head>
+<body class="bg-surface-dark-base text-text-on-dark-body min-h-screen flex flex-col antialiased selection:bg-accent-gold selection:text-surface-dark-base">
+
+  <!-- GLOBAL FIXED HEADER -->
+  <header class="fixed top-0 w-full z-50 bg-[#08090C]/90 backdrop-blur-xl border-b border-border-dark/80 pt-safe">
+    <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 min-w-0 group">
+        <img alt="Aavishkar Logo" class="h-9 w-auto object-contain transition-transform group-hover:scale-105" src="aavishkar_logo.png">
+        <div class="flex flex-col">
+          <span class="font-headline font-bold text-base text-text-on-dark-heading tracking-tight leading-none">Aavishkar'27</span>
+          <span class="text-[10px] text-accent-gold font-medium uppercase tracking-wider leading-none mt-1">GCE Karad • Apex Edition</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a href="index.html" class="px-3 py-1.5 rounded text-xs lg:text-sm font-headline font-medium text-text-on-dark-heading hover:text-accent-gold hover:bg-surface-card transition-colors">Home</a>
+        <a href="aakriti.html" class="px-3 py-1.5 rounded text-xs lg:text-sm font-headline font-semibold text-accent-gold bg-surface-dark-alt border border-accent-gold/40 transition-colors">Aakriti</a>
+        <a href="aarohan.html" class="px-3 py-1.5 rounded text-xs lg:text-sm font-headline font-medium text-text-on-dark-heading hover:text-accent-bronze hover:bg-surface-card transition-colors">Aarohan</a>
+        <a href="aavinya.html" class="px-3 py-1.5 rounded text-xs lg:text-sm font-headline font-medium text-text-on-dark-heading hover:text-accent-silver hover:bg-surface-card transition-colors">Aavinya</a>
+        <a href="dhishan.html" class="px-3 py-1.5 rounded text-xs lg:text-sm font-headline font-medium text-text-on-dark-heading hover:text-accent-gold hover:bg-surface-card transition-colors">Dhishan</a>
+        <a href="airawat.html" class="px-3 py-1.5 rounded text-xs lg:text-sm font-headline font-medium text-text-on-dark-heading hover:text-accent-silver hover:bg-surface-card transition-colors">Airawat</a>
+        <a href="schedule.html" class="px-3 py-1.5 rounded text-xs lg:text-sm font-headline font-medium text-text-on-dark-heading hover:text-accent-gold hover:bg-surface-card transition-colors">Schedule</a>
+        <a href="about.html" class="px-3 py-1.5 rounded text-xs lg:text-sm font-headline font-medium text-text-on-dark-heading hover:text-accent-gold hover:bg-surface-card transition-colors">About</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <div class="flex items-center md:hidden">
+        <button aria-label="Open Navigation Menu" class="w-10 h-10 flex items-center justify-center text-text-on-dark-heading hover:text-accent-gold transition-colors" onclick="document.getElementById('mobile-drawer').classList.remove('translate-x-full');document.getElementById('drawer-backdrop').classList.remove('opacity-0','pointer-events-none');" type="button">
+          <span class="material-symbols-outlined text-[26px]">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER & BACKDROP -->
+  <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300" id="drawer-backdrop" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full');this.classList.add('opacity-0','pointer-events-none');"></div>
+  <aside class="fixed top-0 right-0 bottom-0 z-50 w-4/5 max-w-sm bg-surface-dark-alt transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between pt-safe pb-safe border-l border-border-dark" id="mobile-drawer">
+    <div class="p-5 flex flex-col gap-5 overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-border-dark/70">
+        <div class="flex items-center gap-2.5">
+          <img alt="Aavishkar Logo" class="h-8 w-auto object-contain" src="aavishkar_logo.png">
+          <span class="font-headline font-bold text-base text-text-on-dark-heading">Aavishkar'27</span>
+        </div>
+        <button aria-label="Close Navigation Menu" class="w-9 h-9 flex items-center justify-center text-text-on-dark-body hover:text-accent-gold transition-colors" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full');document.getElementById('drawer-backdrop').classList.add('opacity-0','pointer-events-none');" type="button">
+          <span class="material-symbols-outlined text-[22px]">close</span>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-1.5">
+        <a class="px-3.5 py-2.5 rounded font-headline font-medium text-sm text-text-on-dark-heading hover:text-accent-gold hover:bg-surface-card transition-colors" href="index.html">Home</a>
+        <a class="px-3.5 py-2.5 rounded font-headline font-semibold text-sm text-accent-gold bg-surface-card border-l-2 border-accent-gold transition-colors" href="aakriti.html">Track 03 • AAKRITI</a>
+        <a class="px-3.5 py-2.5 rounded font-headline font-medium text-sm text-text-on-dark-heading hover:text-accent-bronze hover:bg-surface-card transition-colors" href="aarohan.html">Track 04 • AAROHAN</a>
+        <a class="px-3.5 py-2.5 rounded font-headline font-medium text-sm text-text-on-dark-heading hover:text-accent-silver hover:bg-surface-card transition-colors" href="aavinya.html">Track 05 • AAVINYA</a>
+        <a class="px-3.5 py-2.5 rounded font-headline font-medium text-sm text-text-on-dark-heading hover:text-accent-gold hover:bg-surface-card transition-colors" href="dhishan.html">Track 01 • DHISHAN</a>
+        <a class="px-3.5 py-2.5 rounded font-headline font-medium text-sm text-text-on-dark-heading hover:text-accent-silver hover:bg-surface-card transition-colors" href="airawat.html">Track 02 • AIRAWAT</a>
+        <a class="px-3.5 py-2.5 rounded font-headline font-medium text-sm text-text-on-dark-heading hover:text-accent-gold hover:bg-surface-card transition-colors" href="schedule.html">Festival Schedule</a>
+        <a class="px-3.5 py-2.5 rounded font-headline font-medium text-sm text-text-on-dark-heading hover:text-accent-gold hover:bg-surface-card transition-colors" href="about.html">About GCE Karad</a>
+      </nav>
+    </div>
+    <div class="p-5 bg-surface-dark-base border-t border-border-dark/60">
+      <p class="text-[11px] font-bold text-accent-gold uppercase tracking-wider">GCE Karad • Apex Edition</p>
+      <p class="text-xs text-text-on-dark-body mt-0.5">National Technical Confluence</p>
+    </div>
+  </aside>
+
+  <!-- EVENT PAGE MAIN CONTENT -->
+  <main class="flex-1 flex flex-col relative w-full pt-16 pb-20 md:pb-12 bg-surface-dark-base overflow-x-hidden">
+
+    <!-- BREADCRUMB -->
+    <div class="max-w-5xl mx-auto w-full px-5 pt-8">
+      <a href="aakriti.html" class="inline-flex items-center gap-2 text-xs font-headline font-semibold text-accent-gold hover:underline uppercase tracking-wider">
+        <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+        <span>Back to Aakriti Track</span>
+      </a>
+    </div>
+
+    <!-- EVENT HERO -->
+    <section class="max-w-5xl mx-auto w-full px-5 py-6">
+      <div class="p-6 sm:p-8 rounded bg-surface-dark-alt border border-border-dark tech-grid-bg relative overflow-hidden">
+        <!-- Prominent Aavishkar'27 Logo Background -->
+        <div class="absolute -right-10 -top-10 sm:right-0 sm:top-0 md:right-4 md:top-1/2 md:-translate-y-1/2 w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 pointer-events-none opacity-20 sm:opacity-25 select-none flex items-center justify-center z-0">
+          <div class="absolute w-3/4 h-3/4 bg-accent-gold/15 rounded-full blur-2xl"></div>
+          <img alt="Aavishkar Logo" class="w-full h-full object-contain filter contrast-125 drop-shadow-[0_0_20px_rgba(198,164,91,0.2)]" src="aavishkar_logo.png">
+        </div>
+
+        <div class="relative z-10">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded bg-surface-dark-base text-accent-gold text-[10px] font-mono font-bold uppercase tracking-wider border border-border-dark">
+              Department of Information Technology (IT Department)
+            </span>
+            <span class="px-2.5 py-1 rounded bg-surface-dark-base text-text-muted text-[10px] font-mono font-bold uppercase tracking-wider border border-border-dark">
+              Track 03 • Aakriti
+            </span>
+          </div>
+
+          <h1 class="font-headline font-extrabold text-3xl sm:text-5xl text-text-on-dark-heading tracking-tight mb-3">
+            TECHNOVA
+          </h1>
+          <p class="text-sm sm:text-base text-text-on-dark-body max-w-2xl leading-relaxed mb-6 font-normal">
+            Prompt-Powered Problem Solving and computational logic. Evaluates participant prompt engineering expertise, instruction clarity, and rapid algorithmic verification in contemporary software engineering.
+          </p>
+
+          <!-- SPEC METRICS BAR -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3 rounded bg-surface-dark-base border border-border-dark flex flex-col">
+              <span class="text-[10px] text-text-muted font-mono uppercase">Participation</span>
+              <span class="font-headline font-bold text-sm sm:text-base text-text-on-dark-heading mt-0.5">Single participant</span>
+            </div>
+            <div class="p-3 rounded bg-surface-dark-base border border-border-dark flex flex-col">
+              <span class="text-[10px] text-text-muted font-mono uppercase">Entry Fee</span>
+              <span class="font-headline font-bold text-sm sm:text-base text-accent-gold mt-0.5">₹50 per head</span>
+            </div>
+            <div class="p-3 rounded bg-surface-dark-base border border-border-dark flex flex-col">
+              <span class="text-[10px] text-text-muted font-mono uppercase">Structure</span>
+              <span class="font-headline font-bold text-sm sm:text-base text-text-on-dark-heading mt-0.5">2 Rounds</span>
+            </div>
+            <div class="p-3 rounded bg-surface-dark-base border border-border-dark flex flex-col">
+              <span class="text-[10px] text-text-muted font-mono uppercase">Organized By</span>
+              <span class="font-headline font-bold text-sm sm:text-base text-accent-silver mt-0.5">IT Department</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAILED ROUNDS BREAKDOWN -->
+    <section class="max-w-5xl mx-auto w-full px-5 py-6 flex flex-col gap-6">
+      <div>
+        <span class="text-xs font-bold text-accent-gold uppercase tracking-wider">Competition Structure</span>
+        <h2 class="font-headline font-bold text-2xl text-text-on-dark-heading mt-1">Sequential Rounds Breakdown</h2>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <!-- Round 1 -->
+        <div class="p-6 rounded bg-surface-dark-alt border border-border-dark flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded bg-accent-gold text-surface-dark-base font-headline font-bold text-xs flex items-center justify-center">1</span>
+              <h3 class="font-headline font-bold text-base sm:text-lg text-text-on-dark-heading">Round 1: Prompt-Powered Problem Solving</h3>
+            </div>
+            <span class="text-xs text-text-muted font-mono">Time-Bound Challenge</span>
+          </div>
+          <div class="text-xs text-text-on-dark-body leading-relaxed space-y-2">
+            <p>Participants are given a complex technical problem statement involving algorithms, edge-case optimization, or functional code refactoring.</p>
+            <p><strong>Permitted Tools:</strong> Internet access and AI models/tools are permitted strictly for prompt generation and iterative problem solving.</p>
+            <p><strong>Assessment:</strong> Evaluates prompt design precision, contextual framing, instruction constraints, and the candidate's speed in extracting a mathematically and syntactically verified solution within the allotted time.</p>
+          </div>
+        </div>
+
+        <!-- Round 2 -->
+        <div class="p-6 rounded bg-surface-dark-alt border border-border-dark flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded bg-accent-gold text-surface-dark-base font-headline font-bold text-xs flex items-center justify-center">2</span>
+              <h3 class="font-headline font-bold text-base sm:text-lg text-text-on-dark-heading">Round 2: Tech Treasure Trail</h3>
+            </div>
+            <span class="text-xs text-text-muted font-mono">Algorithmic Clue Sequence</span>
+          </div>
+          <div class="text-xs text-text-on-dark-body leading-relaxed space-y-2">
+            <p>Shortlisted candidates navigate a structured series of multi-tier technology riddles covering binary trees, network subnetting, cryptographic ciphers, and computational logic.</p>
+            <p>Each solved clue provides the cipher key to unlock subsequent problem blocks. Evaluated on solution accuracy, minimal query loops, and total completion time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGULATIONS -->
+    <section class="max-w-5xl mx-auto w-full px-5 py-6">
+      <div class="p-6 rounded bg-surface-dark-base border border-border-dark flex flex-col gap-3">
+        <h3 class="font-headline font-bold text-base text-text-on-dark-heading flex items-center gap-2">
+          <span class="material-symbols-outlined text-accent-gold text-[18px]">gavel</span>
+          Regulations &amp; Guidelines
+        </h3>
+        <ul class="text-xs text-text-muted leading-relaxed space-y-1.5 list-disc list-inside">
+          <li>Managed and evaluated exclusively by the Department of Information Technology (IT), GCE Karad.</li>
+          <li>Individual entry format (single candidate per registration ticket).</li>
+          <li>Candidates must adhere to institute internet usage policies during prompt evaluations.</li>
+          <li>Registration and passes will be issued via the separate Lovable registration portal.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EVENT HEAD & CONTACT -->
+    <section class="max-w-5xl mx-auto w-full px-5 py-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Prizes Card -->
+        <div class="md:col-span-2 p-6 rounded bg-surface-dark-alt border border-border-dark flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-accent-gold uppercase tracking-wider">Rewards &amp; Recognition</span>
+            <h3 class="font-headline font-bold text-xl text-text-on-dark-heading mt-1 mb-4">Laurels &amp; Institutional Citations</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-4 rounded bg-surface-dark-base border border-border-dark">
+                <span class="text-[10px] text-accent-gold font-mono uppercase tracking-wider block">Apex Champion</span>
+                <span class="font-headline font-extrabold text-2xl text-accent-gold">₹2,000</span>
+                <span class="text-[11px] text-text-muted block mt-1">+ Trophy &amp; Official Certificate</span>
+              </div>
+              <div class="p-4 rounded bg-surface-dark-base border border-border-dark">
+                <span class="text-[10px] text-accent-silver font-mono uppercase tracking-wider block">Runner Up</span>
+                <span class="font-headline font-extrabold text-2xl text-accent-silver">₹1,000</span>
+                <span class="text-[11px] text-text-muted block mt-1">+ Merit Certificate</span>
+              </div>
+            </div>
+          </div>
+          <p class="text-[11px] text-text-muted mt-4">
+            Official merit and participation certificates awarded under the seal of Government College of Engineering, Karad.
+          </p>
+        </div>
+
+        <!-- Event Head / Point of Contact -->
+        <div class="p-6 rounded bg-surface-dark-alt border border-border-dark flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-accent-gold uppercase tracking-wider">Point of Contact</span>
+            <h3 class="font-headline font-bold text-lg text-text-on-dark-heading mt-1 mb-4">Event Head</h3>
+            <div class="space-y-3">
+              <div>
+                <p class="text-xs font-headline font-semibold text-text-on-dark-heading">Rohan Jagdale</p>
+                <a href="tel:+919022632760" class="text-xs font-mono text-accent-gold hover:underline flex items-center gap-1.5 mt-0.5">
+                  <span class="material-symbols-outlined text-[14px]">call</span>
+                  <span>+91 90226 32760</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-border-dark/60 mt-4">
+            <span class="text-[10px] text-text-muted block font-mono uppercase">Department Coordination:</span>
+            <span class="text-xs font-medium text-text-on-dark-body">Department of Information Technology (IT)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- UNIFIED FOOTER -->
+  <footer class="w-full bg-surface-dark-alt px-5 py-10 border-t border-border-dark">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-8">
+      <div class="flex flex-col gap-3 max-w-sm">
+        <div class="flex items-center gap-2.5">
+          <img alt="Aavishkar Logo" class="h-8 w-auto object-contain" src="aavishkar_logo.png">
+          <span class="font-headline font-bold text-lg text-text-on-dark-heading">Aavishkar'27</span>
+        </div>
+        <p class="text-xs text-text-muted leading-relaxed">
+          Government College of Engineering, Karad (Autonomous Institute of Government of Maharashtra, Established 1960). Vidyanagar, Karad, Maharashtra — 415124.
+        </p>
+        <span class="text-[11px] font-mono text-accent-gold">Aakriti • Technova (IT Dept)</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-10 text-xs">
+        <div class="flex flex-col gap-2">
+          <span class="font-headline font-bold text-text-on-dark-heading uppercase tracking-wider">Aakriti Events</span>
+          <a class="text-text-muted hover:text-accent-gold transition-colors" href="electrofest.html">Electrofest</a>
+          <a class="text-accent-gold font-medium" href="technova.html">Technova (IT Dept)</a>
+          <a class="text-text-muted hover:text-accent-gold transition-colors" href="urjasetu.html">Urja-Setu</a>
+          <a class="text-text-muted hover:text-accent-gold transition-colors" href="mechmerize.html">Mechmerize</a>
+          <a class="text-text-muted hover:text-accent-gold transition-colors" href="civista.html">Civista</a>
+          <a class="text-text-muted hover:text-accent-gold transition-colors" href="techtrail.html">TechTrail</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-headline font-bold text-text-on-dark-heading uppercase tracking-wider">Tracks</span>
+          <a class="text-text-muted hover:text-accent-gold transition-colors" href="aakriti.html">Aakriti (Technical)</a>
+          <a class="text-text-muted hover:text-accent-bronze transition-colors" href="aarohan.html">Aarohan (Non-Tech)</a>
+          <a class="text-text-muted hover:text-accent-silver transition-colors" href="aavinya.html">Aavinya (Open Events)</a>
+          <a class="text-text-muted hover:text-accent-gold transition-colors" href="dhishan.html">Dhishan (Keynotes)</a>
+          <a class="text-text-muted hover:text-accent-silver transition-colors" href="airawat.html">Airawat (Expo)</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-headline font-bold text-text-on-dark-heading uppercase tracking-wider">Institutional</span>
+          <span class="text-text-muted">GCEK Karad</span>
+          <span class="text-text-muted">Autonomous Institute</span>
+          <span class="text-text-muted">Estd. 1960</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-8 pt-4 border-t border-border-dark flex flex-col sm:flex-row items-center justify-between text-xs text-text-muted gap-2">
+      <p>© 2026–2027 Aavishkar Secretariat, GCE Karad. All rights reserved.</p>
+      <p class="font-mono text-[11px]">Showcase Portal • Registration managed via official Lovable portal</p>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM FIXED APP NAVIGATION -->
+  <nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-[#08090C]/95 backdrop-blur-xl border-t border-border-dark/80 md:hidden">
+    <div class="flex justify-around items-center h-14 px-2">
+      <a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-12 text-text-muted hover:text-accent-gold transition-colors" href="index.html">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span class="text-[10px] font-headline">Home</span>
+      </a>
+      <a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-12 text-accent-gold font-bold" href="aakriti.html">
+        <span class="material-symbols-outlined text-[20px]">category</span>
+        <span class="text-[10px] font-headline">Aakriti</span>
+      </a>
+      <a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-12 text-text-muted hover:text-accent-gold transition-colors" href="schedule.html">
+        <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+        <span class="text-[10px] font-headline">Schedule</span>
+      </a>
+      <a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-12 text-text-muted hover:text-accent-gold transition-colors" href="about.html">
+        <span class="material-symbols-outlined text-[20px]">account_balance</span>
+        <span class="text-[10px] font-headline">About</span>
+      </a>
+    </div>
+  </nav>
+</body>
+</html>
